@@ -21,7 +21,7 @@ A robust bash script for backing up Podman containers by committing them to imag
 
 1. Make the script executable:
    ```bash
-   chmod +x main.sh
+   chmod +x dbx-backup.sh
    ```
 
 2. Install required dependencies:
@@ -44,7 +44,7 @@ Edit the `config.json` file to specify your containers and export path:
     "def456ghi789",
     "ghi789jkl012"
   ],
-  "export_path": "/backup/containers"
+  "export_path": "./backup/containers"
 }
 ```
 
@@ -59,10 +59,10 @@ Edit the `config.json` file to specify your containers and export path:
 
 ```bash
 # Use default config file (config.json in script directory)
-./main.sh
+./dbx-backup.sh
 
 # Use custom config file
-./main.sh /path/to/custom-config.json
+./dbx-backup.sh /path/to/custom-config.json
 ```
 
 ### Output
@@ -88,8 +88,8 @@ Add entries to your crontab for automated backups:
 crontab -e
 
 # Add backup schedules
-0 2 * * * /path/to/main.sh >> /var/log/podman-backup.log 2>&1
-0 2 * * 0 /path/to/main.sh /path/to/weekly-config.json >> /var/log/podman-backup-weekly.log 2>&1
+0 2 * * * /path/to/dbx-backup.sh >> /var/log/podman-backup.log 2>&1
+0 2 * * 0 /path/to/dbx-backup.sh /path/to/weekly-config.json >> /var/log/podman-backup-weekly.log 2>&1
 ```
 
 ### Common Cron Schedules
@@ -168,7 +168,7 @@ podman ps -q --filter "name=container-name"
 ### Basic Backup
 ```bash
 # Backup all containers in config.json
-./main.sh
+./dbx-backup.sh
 ```
 
 ### Custom Config
@@ -185,15 +185,12 @@ cat > production-config.json << EOF
 EOF
 
 # Run backup with custom config
-./main.sh production-config.json
+./dbx-backup.sh production-config.json
 ```
 
 ### Cron with Logging
 ```bash
 # Add to crontab for daily backups with logging
-echo "0 2 * * * /home/user/scripts/main.sh >> /var/log/podman-backup.log 2>&1" | crontab -
+echo "0 2 * * * /home/user/scripts/dbx-backup.sh >> /var/log/podman-backup.log 2>&1" | crontab -
 ```
 
-## Support
-
-For issues, questions, or contributions, please refer to the project repository or contact the maintainer.
